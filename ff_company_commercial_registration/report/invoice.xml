@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="invoice_commercial_registration" inherit_id="account.report_invoice_document">
+        <xpath expr="//t[@t-set='address']//address" position="attributes">
+            <attribute name="t-if">not o.pos_order_ids</attribute>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="before">
+            <div t-if="(o.pos_order_ids and o.partner_id) or (len(o.pos_order_ids.config_id) == 1 and (o.pos_order_ids.config_id.ff_branch_phone or o.pos_order_ids.config_id.ff_branch_address or o.company_id.partner_id.contact_address)) or o.company_id.ff_commercial_registration_number"
+                 class="mb-2" dir="rtl"
+                 style="display: block; width: 100%; direction: rtl; text-align: right; line-height: 1.5; white-space: normal; font-size: 11pt; font-weight: 700;">
+                <div t-if="o.pos_order_ids and o.partner_id" style="display: block; width: 100%; text-align: right; white-space: normal;">
+                    <strong>العميل:</strong>&#160;
+                    <span t-out="o.partner_id.name"/>
+                </div>
+                <div t-if="len(o.pos_order_ids.config_id) == 1 and o.pos_order_ids.config_id.ff_branch_phone" style="display: block; width: 100%; text-align: right; white-space: nowrap;">
+                    <strong>هاتف الفرع:</strong>&#160;
+                    <span dir="ltr" t-out="o.pos_order_ids.config_id.ff_branch_phone"/>
+                </div>
+                <div t-if="len(o.pos_order_ids.config_id) == 1 and (o.pos_order_ids.config_id.ff_branch_address or o.company_id.partner_id.contact_address)"
+                     style="display: block; width: 100%; text-align: right; white-space: normal;">
+                    <strong>عنوان الفرع:</strong>&#160;
+                    <span t-out="o.pos_order_ids.config_id.ff_branch_address or o.company_id.partner_id.contact_address"/>
+                </div>
+                <div t-if="o.company_id.ff_commercial_registration_number"
+                     style="display: block; width: 100%; text-align: right; white-space: nowrap;">
+                    <strong>رقم السجل التجاري:</strong>&#160;
+                    <span dir="ltr" t-out="o.company_id.ff_commercial_registration_number"/>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-elif='is_note']/td/span[@t-field='line.label']" position="replace">
+            <div t-if="len(o.pos_order_ids) == 1 and o.pos_order_ids.general_customer_note and line.name == o.pos_order_ids.general_customer_note"
+                 dir="rtl"
+                 style="border: 1px solid #333; padding: 2mm 3mm; margin: 0.5mm 0; text-align: right; font-style: normal !important; line-height: inherit; white-space: normal; overflow-wrap: break-word;">
+                <strong>ملاحظة العميل:</strong>&#160;<span t-out="line.name"/>
+            </div>
+            <span t-else="" t-field="line.label" t-options="{'widget': 'text'}"/>
+        </xpath>
+    </template>
+
+    <template id="pos_invoice_address_layout" inherit_id="web.address_layout">
+        <xpath expr="//t[@t-set='colclass'][1]" position="attributes">
+            <attribute name="t-value">('col-sm-5' if report_type == 'html' else 'col-5') + ('' if o and o._name == 'account.move' and o.pos_order_ids else ' ms-auto')</attribute>
+        </xpath>
+        <xpath expr="//div[@t-if='address']" position="attributes">
+            <attribute name="t-if">address and not (o and o._name == 'account.move' and o.pos_order_ids and not o.partner_id.vat)</attribute>
+            <attribute name="t-att-style">'direction: rtl; text-align: right; justify-content: flex-start;' if o and o._name == 'account.move' and o.pos_order_ids else None</attribute>
+        </xpath>
+        <xpath expr="//div[@name='address']" position="attributes">
+            <attribute name="t-att-style">'direction: rtl; text-align: right; font-size: 12pt; font-weight: 700;' if o and o._name == 'account.move' and o.pos_order_ids else None</attribute>
+        </xpath>
+    </template>
+
+    <template id="pos_invoice_branch_phone_alignment" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[hasclass('ff-pos-branch-phone')]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+</odoo>

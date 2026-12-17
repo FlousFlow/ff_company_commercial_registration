@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: ff_company_commercial_registration
+#: model:ir.model.fields,field_description:ff_company_commercial_registration.field_res_company__ff_commercial_registration_number
+msgid "Commercial Registration Number"
+msgstr "رقم السجل التجاري"
+
+#. module: ff_company_commercial_registration
+#: model:ir.model.fields,help:ff_company_commercial_registration.field_res_company__ff_commercial_registration_number
+msgid "Saudi commercial registration number stored in the company's additional identifiers."
+msgstr "رقم السجل التجاري السعودي المحفوظ ضمن معرّفات الشركة الإضافية."
+
+#. module: ff_company_commercial_registration
+#: model_terms:ir.ui.view,arch_db:ff_company_commercial_registration.invoice_commercial_registration
+msgid "Commercial Registration No."
+msgstr "رقم السجل التجاري"
